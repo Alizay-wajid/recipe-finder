@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recipe Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🍔 Recipe Finder</h1>
+    <p>Find delicious recipes instantly</p>
+  </header>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search for meals...">
+    <button onclick="searchRecipe()">Search</button>
+  </div>
+
+  <div class="chips">
+    <span class="chip" onclick="quickSearch('Chicken')">🍗 Chicken</span>
+    <span class="chip" onclick="quickSearch('Pizza')">🍕 Pizza</span>
+    <span class="chip" onclick="quickSearch('Biryani')">🍛 Biryani</span>
+    <span class="chip" onclick="quickSearch('Pasta')">🍝 Pasta</span>
+    <span class="chip" onclick="quickSearch('Burger')">🍔 Burger</span>
+    <span class="chip" onclick="quickSearch('Cake')">🎂 Cake</span>
+  </div>
+
+  <div id="results" class="grid"></div>
+
+  <div id="fav-section" style="display:none; max-width:1100px; margin:0 auto; padding:0 24px 40px;">
+    <h2 style="font-size:22px; margin-bottom:16px;">❤️ My Favourites</h2>
+    <div id="fav-results" class="grid"></div>
+  </div>
+
+  <div id="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:100; justify-content:center; align-items:center;">
+    <div style="background:white; border-radius:12px; max-width:500px; width:90%; max-height:80vh; overflow-y:auto; padding:20px; position:relative;">
+      <button onclick="closeModal()" style="position:absolute; top:10px; right:10px; background:red; color:white; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-size:16px;">✕</button>
+      <img id="modal-img" src="" style="width:100%; border-radius:8px; margin-bottom:12px;">
+      <h2 id="modal-name"></h2>
+      <p id="modal-category" style="color:orange; margin:6px 0 12px;"></p>
+      <h3>📖 Instructions</h3>
+      <p id="modal-instructions" style="font-size:14px; line-height:1.7; color:#555; margin-top:8px;"></p>
+      <a id="modal-youtube" href="" target="_blank" style="display:inline-block; margin-top:16px; padding:10px 20px; background:red; color:white; border-radius:8px; text-decoration:none;">🎥 Watch on YouTube</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
